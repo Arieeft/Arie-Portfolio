@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arie Wardhana</title>
+<meta name="description" content="Portfolio website of a UI/UX designer, laid out as a commuter rail map over a pale street map with parks. The home page sends four coloured lines to about me, experiences, recent projects and contact. A projects page lists eight works as stations on a green line, with search and category filters, each work has its own case study, and an about page shows skills as branch lines, awards and certificates, with pages for soft and hard skill experience. A small train follows the scroll, sections slide in once as they are reached, and any picture opens full screen. Also known as a subway map or metro map portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav"><div class="in">
+  <b><a href="#top" aria-label="Arie Wardhana, home"><img src="images/logo-aw.png" width="240" height="132" alt="AW"></a></b>
+  <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <nav aria-label="Main" id="menu">
+    <a href="#top" data-v="top" aria-current="page">Home</a>
+    <a href="#work" data-v="work">Projects</a>
+    <a href="#about-me" data-v="about-me">About Me</a>
+    <a href="https://drive.google.com/drive/folders/1CWMAJbXQd-yO98gHFEia8Kqlrt40Ec1P?usp=sharing" id="resume">Resume</a>
+  </nav>
+</div></header>
+
+<main>
+<svg id="city" aria-hidden="true"></svg>
+<svg id="map" aria-hidden="true"></svg>
+
+<div class="view" id="top">
+
+<section class="in hero">
+  <p>Hello, I’m</p>
+  <h1>Arie Wardhana</h1>
+  <p>UI/UX Designer, actively learning and growing since 2022.</p>
+  <ul class="go">
+    <li><a href="#about" style="--c:var(--red)"><span>About me</span><i></i></a></li>
+    <li><a href="#projects" style="--c:var(--green)"><span>Recent projects</span><i></i></a></li>
+    <li><a href="#experiences" style="--c:var(--blue)"><span>Experiences</span><i></i></a></li>
+    <li><a href="#contact" style="--c:var(--brown)"><span>Contact</span><i></i></a></li>
+  </ul>
+  <div class="fan"></div>
+</section>
+
+<section class="in about" id="about">
+  <div class="me"><img src="images/arie-2.jpg" width="960" height="960" alt="Portrait of Arie Wardhana with arms crossed, wearing glasses and a navy BNCC shirt"><div class="code" style="--c:var(--red)"><small>AW</small>01</div></div>
+  <div class="txt">
+    <h2>About me</h2>
+    <p>I am a second-year Information Systems student at Bina Nusantara University who designs user-centered, intuitive digital experiences. I also build Business Intelligence dashboards in Power BI and Excel, using my UI/UX skills to make them clear and engaging.</p>
+  </div>
+</section>
+<div class="gap" id="g1"></div>
+
+<section class="in pro" id="projects">
+  <div class="top"><div class="head"><div class="code" style="--c:var(--green)"><small>AW</small>02</div><h2>Recent projects</h2></div><a class="btn" href="#work">See all</a></div>
+  <article class="pj"><img src="images/cover-bali.webp" width="2200" height="1261" alt="Bali Mas store system: owner dashboard and reseller catalog">
+    <div><h3><a href="#bali-mas">Bali Mas Store System</a></h3><p class="y"><span class="tag">Business</span>2026</p><p>We redesigned how a shoe sole store runs, from paper notes and memory to one system for stock, orders, payments and deliveries.</p><a class="btn" href="#bali-mas">View Bali Mas</a></div></article>
+  <article class="pj"><img src="images/cover-lunasin.webp" width="2200" height="1261" alt="Lunas.in app screens: PayLater pockets, Luna AI chat and financial check-up">
+    <div><h3><a href="#lunasin">Lunas.in</a></h3><p class="y"><span class="tag">UI/UX</span>2026</p><p>Lunas.in brings every PayLater bill into one place and nudges young adults right before they spend on impulse.</p><a class="btn" href="#lunasin">View Lunas.in</a></div></article>
+</section>
+<div class="gap" id="g2"></div>
+
+<section class="in exp" id="experiences">
+  <div class="head"><div class="code" style="--c:var(--blue)"><small>AW</small>03</div><h2>Experiences</h2></div>
+  <article class="job"><time>November 2025 - July 2026</time>
+    <div><h3>UI/UX Trainer @BNCC LnT</h3><p>Facilitated 13 UI/UX design sessions for 16 students using Figma, covering end-to-end design processes from UI fundamentals to UX principles.</p></div>
+    <div class="fig"><b>13</b>design sessions</div></article>
+  <article class="job"><time>28th August 2025</time>
+    <div><h3>UI/UX Trainer @BNCC Codesign 2025</h3><p>Taught 700+ participants, covering the fundamentals of UI/UX design, design principles, and guiding them through a hands-on session.</p></div>
+    <div class="fig"><b>700+</b>participants</div></article>
+</section>
+</div>
+
+<div class="view" id="work" hidden>
+<section class="in wk">
+  <p class="lead">Projects</p>
+  <h1 class="big">Some of my best works!</h1>
+  <div class="find" role="search">
+    <input type="search" id="q" placeholder="Search projects" aria-label="Search projects" autocomplete="off">
+    <div class="cats" role="group" aria-label="Filter by category"><button type="button" id="c-all" data-c="" aria-pressed="true">All<span></span></button><button type="button" id="c-uiux" data-c="UI/UX" aria-pressed="false">UI/UX<span></span></button><button type="button" id="c-data" data-c="Data" aria-pressed="false">Data<span></span></button><button type="button" id="c-business" data-c="Business" aria-pressed="false">Business<span></span></button></div>
+    <p class="sr" id="said" role="status"></p>
+  </div>
+  <div class="none" id="none" hidden><p></p><button type="button" class="btn" id="reset">Show all projects</button></div>
+  <h2>2026</h2>
+  <article class="pj" id="p-bali" data-cat="Business"><img src="images/cover-bali.webp" width="2200" height="1261" loading="lazy" alt="Bali Mas store system: owner dashboard and reseller catalog">
+    <div><h3><a href="#bali-mas">Bali Mas Store System</a></h3><p class="y"><span class="tag">Business</span></p><p>We redesigned how a shoe sole store runs, from paper notes and memory to one system for stock, orders, payments and deliveries.</p><a class="btn" href="#bali-mas">View Bali Mas</a></div></article>
+  <article class="pj" id="p-lunasin" data-cat="UI/UX"><img src="images/cover-lunasin.webp" width="2200" height="1261" loading="lazy" alt="Lunas.in app screens: bills, chat with Luna and reports">
+    <div><h3><a href="#lunasin">Lunas.in</a></h3><p class="y"><span class="tag">UI/UX</span></p><p>Lunas.in brings every PayLater bill into one place and nudges young adults right before they spend on impulse.</p><a class="btn" href="#lunasin">View Lunas.in</a></div></article>
+  <article class="pj" id="p-gap" data-cat="Data"><img src="images/cover-gap.webp" width="2200" height="1261" loading="lazy" alt="Digital Education Gap dashboard with a map of Indonesia">
+    <div><h3><a href="#digital-gap">Digital Education Gap</a></h3><p class="y"><span class="tag">Data</span></p><p>A two-page dashboard on internet access, devices and school participation in Indonesia’s 38 provinces, with a score that shows where help is needed first.</p><a class="btn" href="#digital-gap">View Dashboard</a></div></article>
+  <article class="pj" id="p-cakra" data-cat="UI/UX"><img src="images/cover-cakra.webp" width="2200" height="1261" loading="lazy" alt="Cakra app screens: daily streak, brain games and guided movement for older adults">
+    <div><h3><a href="#cakra">Cakra</a></h3><p class="y"><span class="tag">UI/UX</span></p><p>Cakra is an app designed for elderly users to build daily habits that prevent cognitive decline, combining light brain games and low-impact physical movement in one stigma-free experience.</p><a class="btn" href="#cakra">View Cakra</a></div></article>
+  <article class="pj" id="p-gestura" data-cat="UI/UX"><img src="images/cover-gestura.webp" width="2200" height="1261" loading="lazy" alt="Gestura app screens with a 3D avatar signing in BISINDO">
+    <div><h3><a href="#gestura">Gestura</a></h3><p class="y"><span class="tag">UI/UX</span></p><p>Gestura is an inclusive AI-powered app that bridges communication gaps for the Deaf community through 3D avatar animations and haptic feedback technology.</p><a class="btn" href="#gestura">View Gestura</a></div></article>
+  <article class="pj" id="p-churn" data-cat="Data"><img src="images/cover-churn.webp" width="2200" height="1261" loading="lazy" alt="Bank Churn cover: Power BI dashboard on customer churn and retention">
+    <div><h3><a href="#churn">Bank Churn Analysis</a></h3><p class="y"><span class="tag">Data</span></p><p>An end-to-end Business Intelligence project analyzing 10,000 customer records to identify high-value churn drivers, optimize customer retention strategies, and deliver interactive reporting.</p><a class="btn" href="#churn">View Bank Churn</a></div></article>
+  <article class="pj" id="p-grow" data-cat="Business"><img src="images/cover-grow-2.webp" width="2200" height="1261" loading="lazy" alt="GROW cover: proposal deck by team Ravenclaw for a business IT case competition">
+    <div><h3><a href="#grow">GROW</a></h3><p class="y"><span class="tag">Business</span></p><p>Led problem discovery and solution framing for ServeNow Technologies’ scaling challenges, translating fragmented business pain points into GROW, a prioritized 4-pillar framework</p><a class="btn" href="#grow">View GROW</a></div></article>
+  <h2>2025</h2>
+  <article class="pj" id="p-bos" data-cat="UI/UX"><img src="images/cover-bos.webp" width="2200" height="1261" loading="lazy" alt="BOS 2025 cover: landing page design for BNCC Opening Season">
+    <div><h3><a href="#bos">BOS 2025 Homepage</a></h3><p class="y"><span class="tag">UI/UX</span></p><p>BNCC Opening Season (BOS) is an annual recruitment event for welcoming new members, requiring a website as the primary gateway for candidate registrations.</p><a class="btn" href="#bos">View BOS 2025</a></div></article>
+</section>
+</div>
+
+<div class="view" id="cakra" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">UI/UX</span>Team Project</p>
+    <h1 class="big">Cakra</h1>
+    <p class="lead">Cakra is an app designed for elderly users to build daily habits that prevent cognitive decline, combining light brain games and low-impact physical movement in one stigma-free experience.</p>
+    <dl><dt>Role</dt><dd>UI/UX Designer, UX Researcher, UX Writer</dd><dt>Team</dt><dd>3 people</dd><dt>Platform</dt><dd>Mobile</dd><dt>Timeline</dt><dd>1 Month</dd><dt>Tools</dt><dd>Figma</dd></dl>
+    <a class="btn go2" href="https://www.figma.com/proto/keLS8JWoAm1lH4HNins2m4/Cakra?node-id=251-2008&amp;p=f&amp;t=fXGCRXjswQ93Aknj-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=13%3A15&amp;starting-point-node-id=242%3A2349&amp;show-proto-sidebar=1">View Prototype</a>
+  </div>
+  <img class="ph" src="images/cakra-phones-2.webp" width="1130" height="1413" alt="Two phones showing Cakra: choosing a seated or standing exercise, and picking a brain game">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>Indonesia has around 34 million older adults. In a 2025 Ministry of Health screening of 7 million of them, 30% showed signs of cognitive impairment. Most digital tools respond with tests and scores, which can make people anxious about being labelled as declining. Cakra was our entry for the Exertion UI 2026 competition, designed by a team of three.</p></div>
+  <div class="st"><h3>Problem</h3><p>Older adults who live on their own have few gentle ways to keep their mind and body active at home. Existing apps feel clinical, exercise feels risky for their joints, and complicated logins leave them depending on family.</p></div>
+  <div class="st"><h3>Goals</h3><ul><li>Build a daily habit that supports cognitive health</li><li>Guide low-impact movement that is safe for aging joints</li><li>Remove the anxiety of scores and diagnoses</li><li>Let older adults use the app without help from family</li></ul></div>
+  <h2 class="n">Process</h2>
+  <div class="st"><h3>Research</h3><div><p>We brought together public interviews and published studies on older adults and their caregivers, then mapped them into a persona, an empathy map and a journey map. Three patterns kept coming back:</p><ul><li>Scores and medical results make them anxious</li><li>Small text and complex navigation push them away</li><li>They want to move more, but fear falling or getting hurt</li></ul></div></div>
+  <img class="pic" src="images/cakra-persona.jpg" width="1100" height="495" loading="lazy" alt="Persona of Haryono, a 66-year-old retired civil servant, with his goals and frustrations">
+  <div class="st"><h3>Solution</h3><div><p>We compared Cakra with Silvia, Lumosity and Active Arcade. None of the three combined brain training with guided movement, so we made that the core of Cakra.</p><ul><li>Akal: five short games that train memory, attention and language</li><li>Gerak: camera-guided exercise, seated or standing, with no video recorded</li><li>Eyang Cati: a mascot who guides each step like a friend of the same age</li></ul></div></div>
+  <div class="st"><h3>Wireframe</h3><p>We laid out every main screen in low fidelity first, keeping each task to a short, linear path before adding color or illustration.</p></div>
+  <img class="pic" src="images/cakra-wireframe.jpg" width="2008" height="1078" loading="lazy" alt="Eighteen low-fidelity wireframes covering onboarding, login, home, games, exercise and profile">
+  <div class="st"><h3>Design system</h3><p>One typeface throughout, Atkinson Hyperlegible Next, chosen because it was made for low-vision readers. Body text starts at 18px, contrast stays high, and buttons are large with clear labels.</p></div>
+  <img class="pic mid" src="images/cakra-guidelines.jpg" width="1600" height="1296" loading="lazy" alt="Cakra design guidelines: typography, buttons, inputs and logo">
+  <div class="st"><h3>Usability testing</h3><p>Three people aged 60 to 65 tried eight tasks on the high-fidelity prototype. They completed 22 of 24 attempts. The two that failed, signing up and the maze, showed us what to fix.</p></div>
+  <ul class="strip tests" aria-label="People who completed each task"><li class=low><div class="s"><span>Sign up<b>2 of 3</b></span><i></i></div></li><li><div class="s"><span>Card match<b>3 of 3</b></span><i></i></div></li><li><div class="s"><span>Spot the difference<b>3 of 3</b></span><i></i></div></li><li><div class="s"><span>Word search<b>3 of 3</b></span><i></i></div></li><li><div class="s"><span>Number pattern<b>3 of 3</b></span><i></i></div></li><li class=low><div class="s"><span>Maze<b>2 of 3</b></span><i></i></div></li><li><div class="s"><span>Standing exercise<b>3 of 3</b></span><i></i></div></li><li><div class="s"><span>Seated exercise<b>3 of 3</b></span><i></i></div></li></ul>
+  <h2 class="n">What we changed</h2>
+  <div class="ba">
+    <figure class="pic"><img src="images/cakra-change-login.jpg" width="1800" height="1037" loading="lazy" alt="Login before with email and password, and after with a one-time code or biometrics"><figcaption><h4>No more passwords</h4><p>One tester could not remember her email and password. We replaced them with a one-time code, fingerprint or face.</p></figcaption></figure>
+    <figure class="pic"><img src="images/cakra-change-maze.jpg" width="1500" height="1447" loading="lazy" alt="Maze before with green paths on green, and after with green hedges on pale stone"><figcaption><h4>A maze you can see</h4><p>The paths blended into the background. A pale stone texture now sets them apart from the green hedges.</p></figcaption></figure>
+    <figure class="pic"><img src="images/cakra-change-home.jpg" width="1500" height="1447" loading="lazy" alt="Home before with a greeting banner, and after with activity counts, coins and game shortcuts"><figcaption><h4>A more useful home</h4><p>The first version said little to new users. It now shows their habit summary, coins and a preview of the games.</p></figcaption></figure>
+  </div>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">The result is an interactive prototype built on two pillars, Akal and Gerak, with Eyang Cati as a guide. Progress is shown as streaks and badges, never as a medical score. Camera guidance is still simulated in the prototype, so the next steps are testing real pose detection and running sessions with more older adults in different regions.</p>
+  <div class="shots"><img src="images/ui-cakra-1.jpg" width="2000" height="1125" loading="lazy" alt="Cakra screens: sign in, home, progress calendar and Cakra Pro"><img src="images/ui-cakra-2.jpg" width="2000" height="1125" loading="lazy" alt="Cakra brain games: word search, level map, fruit puzzle and maze"><img src="images/ui-cakra-3.jpg" width="2000" height="1125" loading="lazy" alt="Cakra guided movement screens"></div>
+  <a class="next" href="#gestura"><span>Next project<b>Gestura</b></span><span class="btn">View Gestura</span></a>
+</section>
+</div>
+
+<div class="view" id="gestura" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">UI/UX</span>Team Project</p>
+    <h1 class="big mid">Gestura</h1>
+    <p class="lead">Gestura is a companion app for Deaf people in Indonesia. It translates sign language, teaches BISINDO and warns users about dangerous sounds around them.</p>
+    <dl><dt>Role</dt><dd>UI/UX Designer, UX Writer</dd><dt>Platform</dt><dd>Mobile</dd><dt>Timeline</dt><dd>2 Months</dd><dt>Tools</dt><dd>Figma, FigJam</dd><dt>Result</dt><dd>1st Place, I-WEEK 2026</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://www.figma.com/proto/qWx7bAeRDZTpWnh0ueRAhe/GESTURA_THREEUMPH--2.0-?node-id=2092-293&amp;p=f&amp;t=2kTpaGyn4G5mkw69-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=22%3A35&amp;starting-point-node-id=2058%3A1227&amp;show-proto-sidebar=1">View Prototype</a></div>
+  </div>
+  <img class="ph" src="images/ph-gestura.webp" width="1155" height="1482" alt="Two phones showing Gestura: the home screen and the BISINDO lesson list">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>Indonesia has 22.97 million people with disabilities, and around 7% of them are Deaf. Sign language interpreters cover only about 2% of the national need. The street brings another problem: a horn or a siren means nothing to someone who cannot hear it.</p></div>
+  <div class="st"><h3>Problem</h3><p>We compared Hear Me, Hand Talk and Google Live Transcribe. Each solves part of the problem, but none of them brings conversation, streaming video and safety alerts together. Deaf users are left depending on an interpreter, and there are not enough of them.</p></div>
+  <div class="st"><h3>Goals</h3><ul><li>Let Deaf and hearing people talk to each other directly</li><li>Warn users about dangerous sounds around them</li><li>Make BISINDO, Indonesian sign language, easy for anyone to learn</li><li>Open up video and audio content that has no sign language</li></ul></div>
+  <h2 class="n">Process</h2>
+  <div class="st"><h3>Research</h3><div><p>We worked from national data and published reports, then sorted what we found with an empathy map and an affinity map. That left us with three questions to design for:</p><ul><li>How might we help Deaf users notice dangerous sounds right away?</li><li>How might we make two-way conversation feel natural?</li><li>How might we make learning BISINDO something people enjoy?</li></ul></div></div>
+  <div class="st"><h3>Solution</h3><div><p>Tura, a 3D character who signs in BISINDO, is the face of the app.</p><ul><li>The Shield: turns horns, sirens and alarms into vibration and a full-screen alert</li><li>Live Conversation: translates sign to voice or text, and back again</li><li>Sync &amp; Stream: Tura signs along with YouTube and Spotify content</li><li>Belajar BISINDO: lessons and quizzes, from the alphabet to emergency phrases</li></ul></div></div>
+  <div class="st"><h3>Wireframe</h3><p>We mapped every screen in low fidelity first, from onboarding to the smartwatch alert, so the flow was settled before any color went in.</p></div>
+  <img class="pic" src="images/gestura-wireframe.jpg" width="1950" height="810" loading="lazy" alt="Low-fidelity wireframes for onboarding, home, chatbot, The Mind, BISINDO and profile">
+  <div class="st"><h3>Design system</h3><p>Green leads the interface, with neutral grays around it and separate colors for status. Nunito Sans is used throughout, with one set of buttons and inputs for every screen.</p></div>
+  <img class="pic mid" src="images/gestura-guidelines.jpg" width="1600" height="1240" loading="lazy" alt="Gestura design guidelines: typography, colors, buttons, inputs and logo">
+  <div class="st"><h3>Usability testing</h3><p>Five people tried five tasks on the high-fidelity prototype and finished 24 of 25 attempts. The one that failed was the quiz, where a technical problem in the prototype blocked the page. Three of the five tasks were rated 10 out of 10 for ease.</p></div>
+  <ul class="strip tests" style="--n:5" aria-label="People who completed each task and the average ease rating"><li><div class="s"><span>Learn BISINDO<b>5 of 5, rated 9/10</b></span><i></i></div></li><li class=low><div class="s"><span>Take the quiz<b>4 of 5, rated 7/10</b></span><i></i></div></li><li><div class="s"><span>Chat with Tura<b>5 of 5, rated 10/10</b></span><i></i></div></li><li><div class="s"><span>Live Conversation<b>5 of 5, rated 10/10</b></span><i></i></div></li><li><div class="s"><span>Sync &amp; Stream<b>5 of 5, rated 10/10</b></span><i></i></div></li></ul>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">We first entered Gestura in the FindIT competition and did not make the finals. We went back to the research, tightened the design system and entered again at I-WEEK 2026. This time it won 1st place.</p>
+  <p class="fin">For me, that is the best part of this project. Losing the first time is what made the second version better.</p>
+  <div class="shots"><img src="images/ui-gestura-1.jpg" width="2000" height="1125" loading="lazy" alt="Gestura screens: home, menu, device information and lessons"><img src="images/ui-gestura-2.jpg" width="2000" height="1125" loading="lazy" alt="Gestura BISINDO alphabet, lessons and 3D avatar"><img src="images/ui-gestura-3.jpg" width="2000" height="1125" loading="lazy" alt="Gestura chat, live conversation and video screens"></div>
+  <a class="next" href="#churn"><span>Next project<b>Bank Churn Analysis</b></span><span class="btn">View Bank Churn</span></a>
+</section>
+</div>
+
+<div class="view" id="lunasin" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">UI/UX</span>Team Project</p>
+    <h1 class="big mid">Lunas.in</h1>
+    <p class="lead">Lunas.in brings every PayLater bill into one place and nudges young adults right before they spend on impulse.</p>
+    <dl><dt>Role</dt><dd>UI/UX Designer</dd><dt>Platform</dt><dd>Mobile</dd><dt>Timeline</dt><dd>1 Month</dd><dt>Tools</dt><dd>Figma, FigJam</dd><dt>Made for</dt><dd>ISFEST UI/UX Competition</dd><dt>Result</dt><dd>3rd Place, ISFEST 2026</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://bit.ly/PrototypeLunasin">View Prototype</a></div>
+  </div>
+  <img class="ph" src="images/ph-lunasin.webp" width="1006" height="1329" alt="Two phones showing Lunas.in: the home screen with bills, and a chat with Luna about a pair of shoes">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>In a 2024 national survey, Indonesia scored 75.02% on financial inclusion but only 65.43% on financial literacy. More people use financial products than understand them. PayLater makes that gap easy to see: by August 2024, outstanding PayLater financing had grown 89.20% in a year to Rp7.99 trillion.</p></div>
+  <div class="st"><h3>Problem</h3><p>Installments sit in several different apps, so people lose track of what they owe in total. Budgeting apps usually show a report after the money is gone, when it is too late to change anything.</p></div>
+  <div class="st"><h3>Goals</h3><ul><li>Show every PayLater bill in one place</li><li>Step in before checkout, without sounding judgmental</li><li>Give each person a realistic plan to pay off debt</li><li>Make checking your finances a small daily habit</li></ul></div>
+  <h2 class="n">Process</h2>
+  <div class="st"><h3>Research</h3><p>We combined national survey data with informal interviews with active PayLater users aged 20 to 27. Then we compared Money Lover, Kredivo and SkorKu. One tracks spending, one offers PayLater and one checks credit scores. None of them joins bills from different platforms with help at the moment of spending.</p></div>
+  <div class="st"><h3>Solution</h3><div><p>Luna, a little blue bird, keeps the tone friendly throughout the app.</p><ul><li>Pockets: one for each PayLater account, filled automatically from a linked bank</li><li>Nudge: a short reminder when a shopping app is opened</li><li>Luna AI: a chat that suggests which bill to pay first</li><li>Voice Reflection: a quick voice note after a purchase</li><li>Games: short daily tests that keep a streak going</li></ul></div></div>
+  <div class="st"><h3>Wireframe</h3><p>We started with the main screens in grayscale: home, pockets, financial check, chat and games.</p></div>
+  <img class="pic" src="images/lunasin-wireframe.jpg" width="1970" height="1345" loading="lazy" alt="Twelve low-fidelity wireframes of Lunas.in, including home, pockets, chat and games">
+  <div class="st"><h3>Design system</h3><p>Blue leads the interface and indigo supports it. Each color comes with ready-made states for hover, active and dark, so buttons behave the same way everywhere.</p></div>
+  <img class="pic mid" src="images/lunasin-guidelines.jpg" width="1600" height="1504" loading="lazy" alt="Lunas.in design guidelines: indigo and blue palettes, typography, buttons and logo">
+  <div class="st"><h3>Usability testing</h3><p>Four people tried six tasks and finished 23 of 24 attempts. One person gave up on the financial literacy game because it felt too long and had no clear reward.</p></div>
+  <ul class="strip tests" style="--n:6" aria-label="People who completed each task"><li><div class="s"><span>Link a bank<b>4 of 4</b></span><i></i></div></li><li><div class="s"><span>Add a pocket by hand<b>4 of 4</b></span><i></i></div></li><li class=low><div class="s"><span>Play the literacy game<b>3 of 4</b></span><i></i></div></li><li><div class="s"><span>Ask Luna AI<b>4 of 4</b></span><i></i></div></li><li><div class="s"><span>Check financial health<b>4 of 4</b></span><i></i></div></li><li><div class="s"><span>Turn on Nudge<b>4 of 4</b></span><i></i></div></li></ul>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">The result is a high-fidelity prototype that covers the whole journey, from linking a bank to getting a nudge before checkout. Bank connections and automatic payments are still simulated. The next step is clear from testing: make the game shorter and give people a reason to keep their streak.</p>
+  <div class="shots"><img src="images/ui-lunasin-1.jpg" width="2000" height="1125" loading="lazy" alt="Lunas.in screens: home, pockets, calendar and financial check"><img src="images/ui-lunasin-2.jpg" width="2000" height="1125" loading="lazy" alt="Lunas.in chat with Luna and reports"><img src="images/ui-lunasin-3.jpg" width="2000" height="1125" loading="lazy" alt="Lunas.in financial literacy games"></div>
+  <a class="next" href="#digital-gap"><span>Next project<b>Digital Education Gap</b></span><span class="btn">View Dashboard</span></a>
+</section>
+</div>
+
+<div class="view" id="digital-gap" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">Data</span>Team Project</p>
+    <h1 class="big long">Digital Education Gap</h1>
+    <p class="lead">A two-page dashboard on internet access, devices and school participation in Indonesia’s 38 provinces, with a score that shows where help is needed first.</p>
+    <dl><dt>Role</dt><dd>Data Analyst</dd><dt>Team</dt><dd>3 people</dd><dt>Timeline</dt><dd>1 Month</dd><dt>Tools</dt><dd>Looker Studio, Excel (Power Query), Google Sheets</dd><dt>Result</dt><dd>30th of 180+ teams, Data Slayer</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://datastudio.google.com/reporting/fdb66d1f-4a4c-4cdc-9199-a6fa7c1013f3">View Dashboard</a></div>
+    
+  </div>
+  <img class="ph" src="images/ph-gap.webp" width="1200" height="1221" alt="Laptop showing the Digital Education Gap dashboard with a map of Indonesia">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>Internet access in Indonesia keeps going up, but does that mean students can actually learn online? For the Data Slayer competition, we looked for the answer in public data from Statistics Indonesia (BPS), covering 38 provinces from 2021 to 2025.</p></div>
+  <div class="st"><h3>Questions</h3><ul><li>Which provinces are still left behind?</li><li>Does having internet also mean having a computer?</li><li>Do the same provinces struggle to keep students in school?</li><li>Where should help go first?</li></ul></div>
+  <h2 class="n">Process</h2>
+  <div class="st"><h3>Teamwork</h3><p>We split the work chart by chart. I helped find and clean the data, decide which charts to use, and work out what each one was telling us.</p></div>
+  <div class="st"><h3>Data</h3><p>We cleaned the data in Excel with Power Query, then moved it to Google Sheets and connected it to Looker Studio. When a number changed, we only had to fix it in one place and the dashboard followed.</p></div>
+  <div class="st"><h3>Priority score</h3><p>To answer the last question, we built a score from 0 to 100. Half comes from internet access and half from computer ownership. The higher the score, the more a province needs help.</p></div>
+  <ul class="strip tests" style="--n:5" aria-label="Provinces with the highest priority score"><li class=low><div class="s"><span>Papua Pegunungan<b>100</b></span><i></i></div></li><li class=low><div class="s"><span>Papua Tengah<b>80.47</b></span><i></i></div></li><li class=low><div class="s"><span>Papua<b>71.99</b></span><i></i></div></li><li><div class="s"><span>Nusa Tenggara Barat<b>54.25</b></span><i></i></div></li><li><div class="s"><span>Nusa Tenggara Timur<b>53.1</b></span><i></i></div></li></ul>
+  <h2 class="n">What we found</h2>
+  <div class="st"><h3>Signal is half of it</h3><p>Internet access rose from 80.19% in 2021 to 88.87% in 2025. Computer ownership barely moved, from 19.44% to 19.93%. Most people go online by phone (98.87%), which is less suited to studying in depth.</p></div>
+  <img class="pic" src="images/gap-1.jpg" width="2434" height="1362" loading="lazy" alt="First dashboard page: internet access by province, computer ownership and the trend from 2021 to 2025">
+  <div class="st"><h3>City and village</h3><p>In Papua Tengah, internet access in cities was on average 73.76 percentage points higher than in villages. It is also the province with the largest share of villages without a signal, at 63.70%.</p></div>
+  <div class="st"><h3>Staying in school</h3><p>The same places lose students along the way. In Papua Tengah, 70.79% of children are enrolled in primary school at the right age, but only 36.22% in senior high school. The data shows both problems in the same place. It does not prove that one causes the other.</p></div>
+  <img class="pic" src="images/gap-2.jpg" width="2434" height="1353" loading="lazy" alt="Second dashboard page: villages without signal, school participation, priority score and recommendations">
+  <h2 class="f">Final Result</h2>
+  <p class="fin">We recommended three things: connect villages without a signal, share computers and laptops through schools, and use school Wi-Fi as a place to study, starting with Papua Tengah and Papua Pegunungan. The dashboard ranked 30th out of more than 180 teams.</p>
+  <a class="next" href="#cakra"><span>Next project<b>Cakra</b></span><span class="btn">View Cakra</span></a>
+</section>
+</div>
+
+<div class="view" id="churn" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">Data</span>Individual Project</p>
+    <h1 class="big long">Bank Churn Analysis</h1>
+    <p class="lead">A Power BI dashboard on 10,000 bank customers that shows who is leaving, and where to start keeping them.</p>
+    <dl><dt>Role</dt><dd>Data Analyst</dd><dt>Timeline</dt><dd>1 Month</dd><dt>Tools</dt><dd>Power BI, Power Query, DAX</dd><dt>Data</dt><dd>Bank Customer Churn, Kaggle</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://app.powerbi.com/view?r=eyJrIjoiMjNjZWY1ZTctMWVkNC00Mjg2LWJkMWEtNjc3YzRiYWI4ZjJlIiwidCI6IjM0ODViOTYzLTgyYmEtNGE2Zi04MTBmLWI1Y2MyMjZmZjg5OCIsImMiOjEwfQ%3D%3D">View Dashboard</a><a class="btn" href="https://docs.google.com/presentation/d/1VnClIF1v27lP3VgIR1dcljie-gE42h_WOrk6Ec4i93s/edit?usp=sharing">View Storyboard</a></div>
+  </div>
+  <img class="ph" src="images/ph-churn.webp" width="1200" height="1181" alt="Laptop showing the customer churn dashboard">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>A bank had lost one in five customers: 2,037 out of 10,000, or a churn rate of 20.37%. The data is a public Kaggle set with 14 columns, covering customers in France, Germany and Spain.</p></div>
+  <div class="st"><h3>Questions</h3><ul><li>Who is leaving, and what do they have in common?</li><li>Is the bank losing small accounts or large ones?</li><li>When in the relationship do people leave?</li><li>What should the bank do first?</li></ul></div>
+  <h2 class="n">Process</h2>
+  <div class="st"><h3>Clean</h3><p>In Power Query, I removed columns that did not help the analysis, such as row number and surname, then checked for empty values and duplicates.</p></div>
+  <div class="st"><h3>Group</h3><p>I sorted customers into age groups, credit tiers and balance tiers. Accounts with a balance of $0 got their own group, because mixing them with low balances would have hidden a pattern.</p></div>
+  <div class="st"><h3>Measure</h3><p>I wrote DAX measures for total customers, total churned, churn rate and average balance, so every chart updates when a filter is used.</p></div>
+  <img class="pic" src="images/churn-dashboard.jpg" width="983" height="768" loading="lazy" alt="Power BI dashboard with churn rate by country, gender, age, tenure, credit tier and balance tier">
+  <h2 class="n">What I found</h2>
+  <div class="st"><h3>Germany</h3><p>Germany loses 32.44% of its customers. That is about twice the rate of Spain (16.67%) and France (16.15%).</p></div>
+  <div class="st"><h3>Bigger balances</h3><p>Customers who left had a higher average balance than those who stayed at every age from 19 to 57. The High tier also lost the most people: 1,211 of the 2,037.</p></div>
+  <img class="pic mid" src="images/churn-balance.jpg" width="1240" height="752" loading="lazy" alt="Bar chart of churned and retained customers by balance tier">
+  <div class="st"><h3>The first year</h3><p>Churn is highest for brand-new customers, at 23%. It drops to about 17% in year seven, then climbs again.</p></div>
+  <img class="pic mid" src="images/churn-tenure.jpg" width="1227" height="707" loading="lazy" alt="Line chart of churn rate by years as a customer">
+  <div class="st"><h3>One exception</h3><p>Filter the dashboard to women in France and the pattern flips: the zero-balance group lost the most people there, not the High tier. One plan for everyone would miss them.</p></div>
+  <h2 class="n">Next steps</h2>
+  <div class="st"><h3>Where to start</h3><ul><li>Focus first on high-balance women in Germany, where the risk factors overlap</li><li>Give new customers a proper onboarding in their first two years</li><li>Check in with customers in the Poor credit tier, who leave at the highest rate</li><li>Plan retention by segment instead of one offer for everyone</li></ul></div>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">The dashboard lets a manager filter by country, age, gender and tenure to see where the risk sits. The main lesson: the overall number tells you there is a problem, but the segments tell you what to do about it.</p>
+  <a class="next" href="#grow"><span>Next project<b>GROW</b></span><span class="btn">View GROW</span></a>
+</section>
+</div>
+
+<div class="view" id="grow" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">Business</span>Team Project</p>
+    <h1 class="big">GROW</h1>
+    <p class="lead">A two-year plan that helps a founder-run software company grow without everything depending on its founders.</p>
+    <dl><dt>Role</dt><dd>Business Case Strategist</dd><dt>Team</dt><dd>3 people</dd><dt>Timeline</dt><dd>1 Month</dd><dt>Tools</dt><dd>Figma, Figma Make</dd><dt>Made for</dt><dd>Business IT Case Competition, COMPFEST</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://docs.google.com/presentation/d/1N1biEa0vic8XzUEjXBwK-p-R-VyT8boDgU195-oI5js/edit?usp=sharing">View Pitch Deck</a><a class="btn" href="https://servenow-innovation.figma.site/">View Prototype</a></div>
+  </div>
+  <img class="ph" src="images/ph-grow.webp" width="1200" height="1231" alt="Laptop showing the cover of the GROW proposal">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>ServeNow Technologies is a fictional Indonesian company that sells customer service software. It was the case for the Business IT Case Competition at COMPFEST. Revenue had reached Rp15.8 billion, yet the profit margin was shrinking, critical complaints had tripled and more clients were leaving every year.</p></div>
+  <img class="pic" src="images/grow-problem.jpg" width="1900" height="865" loading="lazy" alt="Three charts over three years: margin falling, critical complaints rising to 43 and lost clients rising to 7">
+  <div class="st"><h3>Problem</h3><p>Three directors were managing 78 people themselves, so routine decisions waited for them. Client details were scattered across WhatsApp chats and spreadsheets. As a result, setting up a new client took 16 to 22 weeks.</p></div>
+  <div class="st"><h3>Targets</h3><ul><li>Set up new clients in 6 to 10 weeks</li><li>Raise on-time service from 78% to 96%</li><li>Bring client churn down from 16.7% to under 5%</li><li>Grow from 42 to 120 active clients</li></ul></div>
+  <h2 class="n">Four pillars</h2>
+  <div class="st"><h3>Governance</h3><p>Add a layer of middle managers with clear rules on who decides what, so directors can get back to strategy.</p></div>
+  <div class="st"><h3>Repeatable delivery</h3><p>Put every client in one pipeline, from first contact to launch, with a handover checklist between sales and the technical team.</p></div>
+  <div class="st"><h3>Omnichannel intelligence</h3><p>Read the mood of incoming messages and flag unhappy customers early, before a complaint turns into a lost client.</p></div>
+  <img class="pic" src="images/grow-customer360.jpg" width="1154" height="762" loading="lazy" alt="Prototype of the Customer 360 panel, with live message sentiment and suggested actions for agents">
+  <div class="st"><h3>Win the market</h3><p>Build trust beyond the founders’ own network, with campaigns, webinars and referrals outside Greater Jakarta.</p></div>
+  <h2 class="n">The plan</h2>
+  <div class="st"><h3>Two years</h3><p>We put the pillars in order so each one supports the next: fix how the company is run, standardize delivery, then grow.</p></div>
+  <img class="pic" src="images/grow-roadmap.jpg" width="1771" height="786" loading="lazy" alt="Twenty-four month roadmap across the four pillars">
+  <div class="st"><h3>Cost and return</h3><p>The plan needs Rp3.0 billion. We projected a 37.3% return over two years, with the investment paid back in 1.63 years.</p></div>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">We delivered a full pitch deck and two clickable prototypes, one for the delivery pipeline and one for the customer panel. If I did it again, I would check our assumptions earlier. Some pricing and scope details needed extra fact-checking halfway through.</p>
+  <a class="next" href="#bos"><span>Next project<b>BOS 2025 Homepage</b></span><span class="btn">View BOS 2025</span></a>
+</section>
+</div>
+
+<div class="view" id="bali-mas" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">Business</span>Team Project</p>
+    <h1 class="big long">Bali Mas Store System</h1>
+    <p class="lead">We redesigned how a shoe sole store runs, from paper notes and memory to one system for stock, orders, payments and deliveries.</p>
+    <dl><dt>Role</dt><dd>System Analyst, UI Designer</dd><dt>Team</dt><dd>5 people</dd><dt>Platform</dt><dd>Desktop, Mobile</dd><dt>Made for</dt><dd>Minor Project in Information Systems, BINUS</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://balimas-prototype.figma.site/">View Prototype</a></div>
+    
+  </div>
+  <img class="ph" src="images/ph-bali.webp" width="1068" height="1087" alt="Laptop showing the delivery form of the Bali Mas store system">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>Bali Mas sells shoe soles to walk-in customers and to resellers who buy in bulk. It serves 30 to 50 customers on a normal day and more than 100 at the weekend, with seven employees. Everything was written by hand: sales on paper, then copied into a ledger after closing.</p></div>
+  <div class="st"><h3>Problem</h3><p>The notes lived in different places. Stock often did not match the shelves, unpaid reseller bills were kept in a separate book, and follow-up deliveries depended on someone remembering them.</p></div>
+  <div class="st"><h3>My part</h3><p>We worked as a team of five. I made the diagrams and screens for stock reports, stock prediction and reseller orders, plus the project infographic and video.</p></div>
+  <h2 class="n">One order, two ways</h2>
+  <div class="st"><h3>The situation</h3><p>A reseller orders 100 pairs of soles. The store only has 50.</p></div>
+  <div class="st"><h3>What happens</h3><div class="vs"><p><b>Before</b>Staff check the display and the storeroom, send 50 pairs and try to remember the rest. The unpaid amount goes into another book.</p><p class="now"><b>After</b>The system compares the order with the stock, marks it as waiting and records the missing 50 pairs. The first 50 can be prepared right away.</p></div></div>
+  <h2 class="n">What changes</h2>
+  <div class="st"><h3>Stock</h3><div class="vs"><p><b>Before</b>Written on paper and copied at night, so the numbers drift.</p><p class="now"><b>After</b>Goes up and down with every purchase, sale and delivery, with regular stock checks.</p></div></div>
+  <div class="st"><h3>Reseller orders</h3><div class="vs"><p><b>Before</b>Sent by chat or in person, then checked by hand.</p><p class="now"><b>After</b>Placed from a catalog that shows wholesale prices and available stock.</p></div></div>
+  <div class="st"><h3>Payment</h3><div class="vs"><p><b>Before</b>Deposits and remaining bills kept in a separate book.</p><p class="now"><b>After</b>Resellers can choose to pay in full or 50% first, and the system tracks any remaining balance.</p></div></div>
+  <div class="st"><h3>Delivery</h3><div class="vs"><p><b>Before</b>Follow-up deliveries rely on memory.</p><p class="now"><b>After</b>Every shipment has a status, including what still has to be sent.</p></div></div>
+  <div class="st"><h3>Attendance</h3><div class="vs"><p><b>Before</b>Signed in a book.</p><p class="now"><b>After</b>Employees scan a QR code when they arrive and leave.</p></div></div>
+  <div class="st"><h3>Reports</h3><div class="vs"><p><b>Before</b>Put together by hand from several books.</p><p class="now"><b>After</b>Sales and stock reports, including which products sell fast or slowly.</p></div></div>
+  <h2 class="n">Designed around people</h2>
+  <div class="st"><h3>Three users</h3><ul><li>The owner sees sales, stock and what to reorder</li><li>Employees record sales, deliveries and complaints</li><li>Resellers order, pay and follow their own orders</li></ul></div>
+  <div class="st"><h3>Stock prediction</h3><p>We also designed a page that uses past sales to estimate what the store will need next. The owner still makes the final call. This is a design for now, not a working model.</p></div>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">The result is a full specification and interface design that turns three sets of handwritten notes into one shared system. Every change answers a problem the store already had, which also makes it easier to explain why the system is worth building.</p>
+  <div class="shots"><img src="images/ui-bali-1.jpg" width="2000" height="1257" loading="lazy" alt="Bali Mas delivery form"><img src="images/ui-bali-2.jpg" width="2000" height="1257" loading="lazy" alt="Bali Mas sales report"><img src="images/ui-bali-3.jpg" width="2000" height="1257" loading="lazy" alt="Bali Mas mobile screens: catalog, payment, product and attendance"></div>
+  <a class="next" href="#lunasin"><span>Next project<b>Lunas.in</b></span><span class="btn">View Lunas.in</span></a>
+</section>
+</div>
+
+<div class="view" id="bos" hidden>
+<div class="in bk"><a class="btn" href="#work">Back</a></div>
+<section class="in ck">
+  <div>
+    <p class="lead kind"><span class="tag">UI/UX</span>Individual Project</p>
+    <h1 class="big long">BOS 2025 Homepage</h1>
+    <p class="lead">The homepage for BNCC Opening Season 2025, where new students learn about the club and sign up.</p>
+    <dl><dt>Role</dt><dd>UI/UX Designer</dd><dt>Platform</dt><dd>Desktop, Tablet, Mobile</dd><dt>Timeline</dt><dd>1 Month</dd><dt>Tools</dt><dd>Figma</dd></dl>
+    <div class="acts"><a class="btn go2" href="https://www.figma.com/design/tRXNAz5UlQ19rpq4KeZ0eF/BOS-2025-Homepage-Design?node-id=1-1784">View Design</a></div>
+  </div>
+  <img class="ph" src="images/ph-bos.webp" width="1200" height="1221" alt="Laptop showing the BNCC Opening Season 2025 homepage">
+</section>
+<div class="swing"></div>
+<section class="in cs">
+  <h2>Project Overview</h2>
+  <div class="st"><h3>Background</h3><p>Every year, Bina Nusantara Computer Club (BNCC) opens its doors to new members through BNCC Opening Season. In 2025 it needed a homepage that introduced the club and took students straight to registration.</p></div>
+  <div class="st"><h3>Goals</h3><ul><li>Explain what BNCC is and what new members get</li><li>Make the sign-up button impossible to miss</li><li>Work just as well on a phone, a tablet and a laptop</li></ul></div>
+  <h2 class="n">Process</h2>
+  <div class="st"><h3>Page order</h3><div><p>The page answers one question after another:</p><ul><li>What is this? The event name and a sign-up button come first</li><li>Who are you? A short introduction and a few fun facts</li><li>What do I get? Reasons to join and the courses on offer</li><li>Can I trust it? Past events, seniors and testimonials</li><li>Anything else? Frequently asked questions</li></ul></div></div>
+  <div class="st"><h3>Visual style</h3><p>Soft gradients and floating 3D shapes give the page energy, while dark purple text keeps it readable. The same shapes return further down, so the long page still feels like one piece.</p></div>
+  <div class="st"><h3>Three sizes</h3><p>I designed separate layouts for desktop, tablet and mobile. On smaller screens the menu folds away, but the event name and the sign-up button stay on the first screen.</p></div>
+  <h2 class="f">Final Result</h2>
+  <p class="fin">More than 700 students registered through the website. The design covers everything from wireframe to the final screens in all three sizes.</p>
+  <div class="shots"><img src="images/ui-bos.jpg" width="2000" height="1125" loading="lazy" alt="BOS 2025 homepage on laptop, tablet and phone"></div>
+  <a class="next" href="#bali-mas"><span>Next project<b>Bali Mas Store System</b></span><span class="btn">View Bali Mas</span></a>
+</section>
+</div>
+
+
+<div class="view" id="about-me" hidden>
+<section class="in hi">
+  <div>
+    <p class="lead">About Me</p>
+    <h1 class="big">Get to know me better!</h1>
+    <p class="bio">I am a second-year Information Systems student at Bina Nusantara University with established skills in UI/UX Design. I enjoy creating user-centered, intuitive digital experiences and continuously refining my design approach. I am also proficient in the Business Intelligence field, building dashboards and data visualizations with tools like Power BI and Excel. Combined with my UI/UX skills, I make these dashboards user-friendly and aesthetically engaging.</p>
+  </div>
+  <div class="me"><img src="images/arie-2.jpg" width="960" height="960" alt="Portrait of Arie Wardhana with arms crossed, wearing glasses and a navy BNCC shirt"></div>
+</section>
+<div class="swing"></div>
+<section class="in ab">
+  <h2>Skills</h2>
+  <div class="line"><h3>Design</h3><ul class="strip"><li><div class="s"><span>Figma</span><i></i></div></li><li><div class="s"><span>Prototyping</span><i></i></div></li><li><div class="s"><span>UX Research</span><i></i></div></li></ul></div>
+  <div class="line"><h3>Data and Tech</h3><ul class="strip"><li><div class="s"><span>Oracle Apex</span><i></i></div></li><li><div class="s"><span>Microsoft Excel</span><i></i></div></li><li><div class="s"><span>MySQL</span><i></i></div></li><li><div class="s"><span>PowerBI</span><i></i></div></li><li><div class="s"><span>HTML</span><i></i></div></li><li><div class="s"><span>CSS</span><i></i></div></li></ul></div>
+  <div class="line"><h3>Soft Skills</h3><ul class="strip"><li><div class="s"><span>Communication</span><i></i></div></li><li><div class="s"><span>Time Management</span><i></i></div></li><li><div class="s"><span>Public Speaking</span><i></i></div></li><li><div class="s"><span>Negotiation</span><i></i></div></li><li><div class="s"><span>Leadership</span><i></i></div></li><li><div class="s"><span>Teamwork</span><i></i></div></li><li><div class="s"><span>Pitching</span><i></i></div></li><li><div class="s"><span>Stakeholder Relations</span><i></i></div></li><li><div class="s"><span>Partnership Management</span><i></i></div></li></ul></div>
+  <div class="line"><h3>Content</h3><ul class="strip"><li><div class="s"><span>Adobe Premiere</span><i></i></div></li><li><div class="s"><span>CapCut</span><i></i></div></li><li><div class="s"><span>Social Media Management</span><i></i></div></li></ul></div>
+  <div class="part"></div>
+  <h2>Experience</h2>
+  <div class="two">
+    <article><h3>Soft Skill Experience</h3><p>My comprehensive journey in BINUS University has built a strong foundation in strategic communication, team management, and professional networking.</p><h4>Key Achievements</h4><ul><li>Led cross-functional teams and managed project timelines.</li><li>Secured partnerships with major firms (BCA, Mekari, Axioo).</li><li>Maintained brand consistency across all PR distributions.</li><li>Drove 560K+ views through data-driven campaigns.</li></ul><a class="btn" href="#soft-skills">View more</a></article>
+    <article><h3>Hard Skill Experience</h3><p>Driven by a strong technical foundation in Information Systems, I specialize in digital product design and data management.</p><h4>Key Achievements</h4><ul><li>Trained 700+ participants in UI/UX principles and hands-on design.</li><li>Facilitated 13 UI/UX design sessions for 16 students using Figma</li><li>Participated in 4 competitions, delivering high-fidelity prototypes and design solutions.</li><li>Designed the homepage for BNCC Opening Season 2025</li></ul><a class="btn" href="#hard-skills">View more</a></article>
+  </div>
+  <div class="part"></div>
+  <div class="top"><h2>Awards</h2><a class="btn" href="#awards" aria-label="View all awards">View all</a></div>
+  <div class="certs">
+    <figure><img src="images/cert-iweek.jpg" width="1055" height="736" loading="lazy" alt="First place certificate, I-WEEK UI/UX competition"><figcaption><b>1st Place Winner of I‑WEEK 2026’s UI/UX Competition</b>HIMSI UAJY</figcaption></figure>
+    <figure><img src="images/award-exertion-cert.jpg" width="2000" height="1414" loading="lazy" alt="First place UI/UX certificate, Exertion UI 2026"><figcaption><b>1st Place Winner of Exertion UI 2026’s UI/UX Competition</b>Exercise FTUI</figcaption></figure>
+    <figure><img src="images/award-isfest-cert.jpg" width="1298" height="895" loading="lazy" alt="Third place UI/UX certificate, ISFEST 2026"><figcaption><b>3rd Place Winner of ISFEST 2026’s UI/UX Competition</b>Universitas Multimedia Nusantara</figcaption></figure>
+    </div>
+  <div class="part"></div>
+  <div class="top"><h2>Certificates</h2><a class="btn" href="#certificates" aria-label="View all certificates">View all</a></div>
+  <div class="certs">
+    <figure><img src="images/cert-oracle.jpg" width="981" height="761" loading="lazy" alt="Oracle Academy award of completion"><figcaption><b>Oracle AI Database Award of Completion</b>Oracle Academy</figcaption></figure>
+    <figure><img src="images/cert-bncc.jpg" width="1282" height="911" loading="lazy" alt="BNCC certificate of completion for front-end development"><figcaption><b>Front End Development Certification of Completion</b>Bina Nusantara Computer Club</figcaption></figure>
+    <figure><img src="images/cert-aiesec.jpg" width="1280" height="904" loading="lazy" alt="AIESEC Future Leaders certificate of achievement"><figcaption><b>AIESEC Future Leaders Delegate</b>AIESEC in BINUS</figcaption></figure>
+  </div>
+</section>
+</div>
+
+<div class="view" id="soft-skills" hidden>
+<section class="in xp">
+  <a class="btn" href="#about-me">Back to About Me</a>
+  <h1 class="big">Soft skill experiences</h1>
+  <article id="s-pr">
+    <time>October 2025 - Present</time><h2>Public Relations Manager @BNCC</h2><p class="sum">Served as the Public Relations Manager for BNCC, leading a specialized team to drive digital engagement, maintain brand integrity, and facilitate strategic corporate networking.</p>
+    <div class="gal duo"><img src="images/x-pr1.jpg" width="980" height="576" loading="lazy" alt="Group photo in maroon jackets on tiered wooden seating"><img src="images/x-pr2.jpg" width="980" height="576" loading="lazy" alt="Members in maroon jackets listening to a session"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Led a three-person team overseeing FAVE Marketing, FILE Marketing, Social Media, and Partnerships.</li><li>Managed quality control of PR documents and content distribution, ensuring brand standards and messaging consistency.</li><li>PIC of Social Media Lead – Created high-performing social media content for BNCC BINUS, generating 560K+ views, 33K+ reach, 1.5K+ followers, and 7K+ interactions (as of January 21, 2026).</li><li>PIC of BNCC x BCA Company Visit – Coordinated the company visit and facilitated communication between BNCC and BCA.</li><li>Led the PR division responsible for marketing BNCC’s software house and content creation services, contributing to a two-digit million profit for the organization.</li></ul></div><div><h3>Impact</h3><p>Significantly amplified BNCC’s digital presence and professional reputation through data-driven content and strategic corporate alliances. By managing both human resources and brand output, I strengthened the organization’s relationship with industry giants like BCA while fostering a high-performance culture within my team.</p></div></div>
+  </article>
+  <article id="s-csr">
+    <time>July - September 2025</time><h2>Sponsorship Staff for BNCC CSR 2025</h2><p class="sum">Managed end-to-end corporate sponsorship relations for a national-scale event with over 5,000 attendees, successfully securing and maintaining a key partnership with eDOT.</p>
+    <div class="gal"><img src="images/x-csr1.jpg" width="980" height="576" loading="lazy" alt="Committee on stage behind Binus University letters"><img src="images/x-csr2.jpg" width="980" height="576" loading="lazy" alt="Audience filling the auditorium"><img src="images/x-csr3.jpg" width="980" height="576" loading="lazy" alt="Group photo of attendees in the auditorium"><img src="images/x-csr4.jpg" width="980" height="576" loading="lazy" alt="Speakers on stage in front of a slide about memory"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Successfully managed the partnership lifecycle for eDOT, ensuring all brand activations and sponsorship benefits were delivered precisely as per the agreement.</li><li>Acted as the primary point of contact for eDOT, maintaining a professional relationship that ensured high satisfaction and seamless communication throughout the event.</li><li>Developed professional sponsorship documentation, and formal Memorandums of Understanding (MoUs).</li><li>Contributed to achieving the event’s highest recorded attendance (5,000+ participants) by ensuring sufficient funding and resource support from external relations.</li></ul></div><div><h3>Impact</h3><p>Managed the eDOT sponsorship account for a national-scale event of 5,000+ participants, overseeing end-to-end deliverable execution and partner relations. Successfully navigated complex logistics as the primary liaison, ensuring all contractual KPIs were met and contributing to the event’s highest-ever recorded attendance.</p></div></div>
+  </article>
+  <article id="s-teach">
+    <time>May - June 2025</time><h2>Volunteer Teacher</h2><p class="sum">Facilitated early childhood education for students at PAUD Sari Mutiara through five intensive sessions focused on foundational knowledge and character building.</p>
+    <div class="gal"><img src="images/x-paud1.jpg" width="2000" height="1406" loading="lazy" alt="Volunteers, teachers and children outside PAUD Sari Mutiara"><img src="images/x-paud2.jpg" width="2000" height="1406" loading="lazy" alt="Children holding gift bags with the volunteers"><img src="images/x-paud3.jpg" width="2000" height="1406" loading="lazy" alt="Volunteers and children in a classroom"><img src="images/x-paud4.jpg" width="2000" height="1406" loading="lazy" alt="Children around a red table with the volunteers"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Developed and delivered engaging lessons on diverse topics including professions, animal biology, transportation, and basic literacy (counting and writing).</li><li>Integrated gamification, interactive quizzes, and creative workshops (coloring and crafts) to enhance student engagement and information retention.</li><li>Provided educational support for students preparing for their transition from early childhood education to elementary school.</li></ul></div><div><h3>Impact</h3><p>During a two-month volunteer period at PAUD Sari Mutiara, I successfully managed five teaching sessions designed to build foundational knowledge for early learners. By incorporating interactive games and rewards, I created a high-engagement learning environment that simplified complex concepts for young children.</p></div></div>
+  </article>
+  <article id="s-techno">
+    <time>February - July 2025</time><h2>Sponsorship Staff for Technoscape 2025</h2><p class="sum">Secured sponsorships from Mekari and Axioo for Technoscape 2025, while enhancing communication and negotiation skills through direct liaison with corporate partners.</p>
+    <div class="gal"><img src="images/x-tech1.jpg" width="980" height="576" loading="lazy" alt="Technoscape committee in front of the hackathon banner"><img src="images/x-tech2.jpg" width="980" height="576" loading="lazy" alt="Certificate of appreciation for sponsorship staff at TechnoScape 2025"><img src="images/x-tech3.jpg" width="980" height="576" loading="lazy" alt="Committee members talking with a guest at a table"><img src="images/x-tech4.jpg" width="980" height="576" loading="lazy" alt="Committee members welcoming a guest at the door"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Successfully secured 2 out of 8 total sponsorships for the event, specifically partnering with major industry players Mekari and Axioo.</li><li>Managed high-level corporate liaisons, acting as the primary point of contact for industry professionals and decision-makers.</li><li>Developed professional sponsorship documentation, including tailored proposals and formal Memorandums of Understanding (MoUs).</li><li>Delivered persuasive project pitches, effectively communicating the event’s value proposition to secure corporate interest and funding.</li></ul></div><div><h3>Impact</h3><p>Significantly contributed to the financial success of TechnoScape 2025 by securing key partnerships with reputable tech firms. This experience drastically improved my ability to navigate corporate environments, conduct formal negotiations, and represent an organization with professionalism in high-stakes settings.</p></div></div>
+  </article>
+  <a class="next" href="#hard-skills"><span>Next<b>Hard skill experiences</b></span><span class="btn">View hard skills</span></a>
+</section>
+</div>
+
+<div class="view" id="hard-skills" hidden>
+<section class="in xp">
+  <a class="btn" href="#about-me">Back to About Me</a>
+  <h1 class="big">Hard skill experiences</h1>
+  <article id="h-lnt">
+    <time>November 2025 - July 2026</time><h2>UI/UX Trainer at BNCC Learning and Training</h2><p class="sum">Facilitated 13 UI/UX design sessions for 16 students using Figma, teaching end-to-end design processes from UI fundamentals to UX principles, and assessed students’ projects.</p>
+    <div class="gal duo"><img src="images/x-lnt1.jpg" width="980" height="576" loading="lazy" alt="Online class with students on a video call"><img src="images/x-lnt2.jpg" width="980" height="576" loading="lazy" alt="Figma file with examples of interface styles used in class"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Mentored 16 students through an end-to-end UI/UX curriculum, facilitating 13 hands-on Figma sessions covering everything from visual fundamentals to complex user experience principles.</li><li>Provided hands-on training in Figma, guiding students through the creation of high-fidelity prototypes, wireframing, and industry-standard design workflows.</li><li>Critiqued and assessed student capstone projects, offering actionable feedback to ensure deliverables met professional UI/UX standards.</li></ul></div><div><h3>Impact</h3><p>As a UI/UX Trainer at BNCC, I spearheaded the technical development of 16 students through a rigorous 13-session curriculum. My focus was on more than just teaching Figma; I aimed to instill a user-centered mindset, moving from basic UI aesthetics to complex user experience logic.</p></div></div>
+  </article>
+  <article id="h-code">
+    <time>28 August 2025</time><h2>UI/UX Trainer at BNCC Codesign</h2><p class="sum">Taught 700+ participants, covering the fundamentals of UI/UX design, design principles, and guiding them through a hands-on session using Figma.</p>
+    <div class="gal duo"><img src="images/x-code1.jpg" width="980" height="576" loading="lazy" alt="Live Figma session building a landing page"><img src="images/x-code2.jpg" width="980" height="576" loading="lazy" alt="Participants on the Codesign video call"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Selected as the lead UI/UX Trainer for BNCC Codesign, delivering a comprehensive workshop to a diverse audience of 700+ participants.</li><li>Guided a massive cohort through a real-time Figma session, resulting in the successful design of professional landing page prototypes.</li><li>Delivered a condensed curriculum covering design fundamentals and essential principles, followed by a live, hands-on Figma tutorial.</li></ul></div><div><h3>Impact</h3><p>Empowered 700+ attendees in a single day as a UI/UX Trainer for BNCC Codesign. By breaking down the ‘structured process’ of design, I guided a massive cohort through hands-on Figma sessions, resulting in hundreds of student-led landing page prototypes.</p></div></div>
+  </article>
+  <article id="h-bos">
+    <time>June - September 2025</time><h2>Design &amp; Documentation Staff at BOS 2025</h2><p class="sum">Responsible for designing the UI for the BNCC Opening Season homepage website, as well as creating visual assets including Instagram feeds, sticker merchandise, group profile designs, and other supporting materials.</p>
+    <div class="gal"><img src="images/x-bos1.jpg" width="1280" height="960" loading="lazy" alt="BNCC Opening Season committee with the BNCC mascot"><img src="images/x-bos2.jpg" width="1280" height="805" loading="lazy" alt="Certificate of appreciation for design and documentation staff"><img src="images/cover-bos.webp" width="2200" height="1261" loading="lazy" alt="BOS 2025 cover: landing page design for BNCC Opening Season"><img src="images/x-bos4.jpg" width="1257" height="832" loading="lazy" alt="Sticker merchandise designed for BNCC"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Developed the official BNCC Opening Season landing page, implementing an intuitive UI and component-based architecture to ensure a seamless user experience.</li><li>Produced 10+ high-fidelity visual assets by applying a dedicated design system across diverse platforms, including social media ecosystems and merchandise.</li><li>Managed 100% brand consistency across all digital and physical touchpoints, successfully bridging the gap between web presence and tangible brand assets.</li></ul></div><div><h3>Impact</h3><p>I was responsible for the UI design of the BNCC Opening Season landing page, where I focused on creating an intuitive and engaging user flow. Utilizing a structured design system, I also developed 10+ high-fidelity assets for social media and merchandise, ensuring 100% brand consistency across every platform I touched.</p></div></div>
+  </article>
+  <article id="h-video">
+    <time>July - December 2023</time><h2>Video Editor at Yapindo Jaya Abadi</h2><p class="sum">Responsible for end-to-end webinar post-production at PT Yapindo Jaya Abadi, optimizing audio-visual quality while leading a group of interns to meet production goals.</p>
+    <div class="gal"><img src="images/x-vid1.jpg" width="980" height="576" loading="lazy" alt="Internship certificate from PT Yapindo Jaya Abadi"><img src="images/x-vid2.jpg" width="980" height="576" loading="lazy" alt="Group photo in front of a gate"><img src="images/x-vid3.jpg" width="980" height="576" loading="lazy" alt="Colleagues holding up large envelopes"><img src="images/x-vid4.jpg" width="980" height="576" loading="lazy" alt="Webinar video library page"></div>
+    <div class="did"><div><h3>Key Achievement</h3><ul><li>Engineered high-engagement webinar content by refining visual aesthetics and optimizing audio levels for a professional, balanced output.</li><li>Executed precision editing and trimming to ensure concise, high-impact delivery of educational materials.</li><li>Demonstrated high autonomy in prioritizing tasks and independent deadline-setting, ensuring consistent on-time project delivery.</li><li>Directed a group of interns to align efforts and streamline the execution of production tasks, fostering a collaborative and efficient work environment.</li></ul></div><div><h3>Impact</h3><p>I elevate the quality of educational media by transforming raw recordings into polished, professional content through precise audio-visual optimization and concise editing. By leading intern teams and independently managing high-volume production schedules, I ensure consistent, on-time delivery of high-performing assets that maximize viewer engagement and clarity.</p></div></div>
+  </article>
+  <a class="next" href="#soft-skills"><span>Next<b>Soft skill experiences</b></span><span class="btn">View soft skills</span></a>
+</section>
+</div>
+
+<div class="view" id="awards" hidden>
+<section class="in cp">
+  <a class="btn" href="#about-me">Back to About Me</a>
+  <h1 class="big">My awards</h1>
+  <article><div class="pics"><img src="images/cert-iweek.jpg" width="1055" height="736" loading="lazy" alt="First place certificate, I-WEEK UI/UX competition"><img src="images/award-iweek-team.jpg" width="2000" height="1123" loading="lazy" alt="Team posing with a laptop showing their design"></div><div><h2>1st Place Winner of I‑WEEK 2026’s UI/UX Competition</h2><p class="by">HIMSI UAJY</p><p>Secured 1st place in the national UI/UX competition hosted by Universitas Atma Jaya Yogyakarta. Developed an innovative, user-centric digital solution by driving the project from initial research to a fully interactive prototype.</p><ul><li>User-Centric Design: Applied end-to-end UX research, user personas, and design thinking to address complex problem statements.</li><li>High-Fidelity Prototyping: Designed and delivered high-fidelity UI screens and interactive prototypes within strict competition timelines.</li></ul></div></article>
+  <article><div class="pics"><img src="images/award-exertion-cert.jpg" width="2000" height="1414" loading="lazy" alt="First place UI/UX certificate, Exertion UI 2026"><img src="images/award-exertion-win.jpg" width="1920" height="1080" loading="lazy" alt="Exertion UI 2026 announcement naming Threeumph first place"></div><div><h2>1st Place Winner of Exertion UI 2026’s UI/UX Competition</h2><p class="by">Exercise FTUI</p><p>Secured 1st place in the UI/UX design competition at Exertion UI 2026 with team Threeumph from Bina Nusantara University. Turned the problem statement into a user-centric digital solution, taking it from initial research to an interactive prototype.</p><ul><li>User-Centric Design: Applied UX research and design thinking to understand user needs and frame the problem.</li><li>High-Fidelity Prototyping: Designed high-fidelity UI screens and an interactive prototype within the competition timeline.</li></ul></div></article>
+  <article><div class="pics"><img src="images/award-isfest-cert.jpg" width="1298" height="895" loading="lazy" alt="Third place UI/UX certificate, ISFEST 2026"><img src="images/award-isfest-team.jpg" width="1280" height="994" loading="lazy" alt="Team holding their ISFEST certificate"></div><div><h2>3rd Place Winner of ISFEST 2026’s UI/UX Competition</h2><p class="by">Universitas Multimedia Nusantara</p><p>Secured 3rd place in the UI/UX competition at ISFEST 2026, organized by the Information Systems Student Association of Universitas Multimedia Nusantara. Developed a user-centric digital solution from initial research to an interactive prototype.</p><ul><li>User-Centric Design: Applied UX research and design thinking to understand user needs and frame the problem.</li><li>Team Collaboration: Worked with teammates to shape the concept, interface and prototype within the competition timeline.</li></ul></div></article>
+  <article><div class="pics"><img src="images/award-rank.jpg" width="1280" height="941" loading="lazy" alt="Award from SMK Telkom Jakarta for ranking third"><img src="images/award-best-photo.jpg" width="1280" height="853" loading="lazy" alt="Top three students on stage"></div><div><h2>3rd Ranked Student in Software Engineering Department</h2><p class="by">SMK Telkom Jakarta</p><p>Awarded as the 3rd Top Ranked Student in the Software Engineering department, excelling among a competitive cohort of over 150+ students.</p><ul><li>Maintained an elite academic standing with a total score of 91.16, demonstrating mastery in software development and engineering principles.</li><li>Ranked in the top 2% of the department, reflecting exceptional dedication and technical proficiency throughout the academic year.</li></ul></div></article>
+  <article><div class="pics"><img src="images/award-opes.jpg" width="1280" height="887" loading="lazy" alt="Award for ranking fifth among OPES scholarship recipients"><img src="images/award-opes-photo.jpg" width="1280" height="853" loading="lazy" alt="Academic achievement ceremony on stage"></div><div><h2>5th Ranked Student to Receive OPES Scholarship</h2><p class="by">Telkom University</p><p>Recognized as the 5th Top Ranked Recipient of the OPES Scholarship, selected from a batch of over 300+ students based on outstanding academic merit.</p><ul><li>Successfully secured a highly competitive merit-based scholarship by achieving a high-performance score of 90.39.</li><li>Demonstrated excellence at a batch-wide level, earning a top-tier position among hundreds of high-achieving candidates at SMK Telkom Jakarta.</li></ul></div></article>
+</section>
+</div>
+
+<div class="view" id="certificates" hidden>
+<section class="in cp">
+  <a class="btn" href="#about-me">Back to About Me</a>
+  <h1 class="big">My certificates</h1>
+  <article><img src="images/cert-oracle.jpg" width="981" height="761" loading="lazy" alt="Oracle Academy award of completion"><div><h2>Oracle AI Database Award of Completion</h2><p class="by">Oracle Academy</p><p>Earned an Award of Completion from Oracle Academy for mastering applied database systems and leveraging advanced Oracle cloud technologies to build intelligent, data-driven solutions.</p><ul><li>Low-Code App Development: Utilized Oracle APEX to design, build, and deploy secure, scalable, and responsive data-driven web applications efficiently.</li><li>Advanced Analytics &amp; AI: Applied AutoML features within the Oracle ecosystem for automated predictive modeling and integrated Geospatial data analysis to process location-based intelligence.</li></ul></div></article>
+  <article><img src="images/cert-bncc.jpg" width="1282" height="911" loading="lazy" alt="BNCC certificate of completion for front-end development"><div><h2>Front End Development Certification of Completion</h2><p class="by">Bina Nusantara Computer Club</p><p>Completed the Front-End Development class with High Distinction, mastering the creation of responsive and interactive web applications.</p><ul><li>Earned a High Distinction grade for exceptional performance in technical web development projects.</li><li>Mastered core front-end technologies to build seamless, responsive, and user-centric web interfaces.</li></ul></div></article>
+  <article><img src="images/cert-aiesec.jpg" width="1280" height="904" loading="lazy" alt="AIESEC Future Leaders certificate of achievement"><div><h2>AIESEC Future Leaders Delegate</h2><p class="by">AIESEC in BINUS</p><p>Participated as a delegate in AIESEC Future Leaders Summer Peak 2025, focusing on intensive leadership development and cross-functional team collaboration.</p><ul><li>Engaged in collaborative team-building tasks designed to enhance emotional intelligence and interpersonal communication skills.</li><li>Contributed to problem-solving workshops and leadership sessions to develop a proactive and growth-oriented mindset.</li></ul></div></article>
+</section>
+</div>
+
+<div class="gap" id="g3"></div>
+
+<footer class="end" id="contact"><div class="in">
+  <div class="head"><div class="code" style="--c:#14181f"><small>AW</small>04</div><h2>Let’s work together</h2></div>
+  <div class="row"><div><p class="lead">What are you waiting for?</p>
+    <ul><li><a href="https://dribbble.com/ariewardhana" aria-label="Dribbble: ariewardhana" title="Dribbble: ariewardhana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"/></svg></a></li>
+    <li><a href="mailto:arie.wardhana001@binus.ac.id" aria-label="Email: arie.wardhana001@binus.ac.id" title="Email: arie.wardhana001@binus.ac.id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13.300 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM1.500 8.800V18A1.500 1.500 0 0 0 3 19.500h18a1.500 1.500 0 0 0 1.500-1.500V8.800L12 15.700z"/></svg></a></li>
+    <li><a href="https://linkedin.com/in/ariewardhana/" aria-label="LinkedIn: ariewardhana" title="LinkedIn: ariewardhana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a></li></ul></div>
+    <a class="btn" href="mailto:arie.wardhana001@binus.ac.id">Contact me</a></div>
+  <p class="copy">Copyright 2026 Arie Wardhana, All rights reserved.</p>
+</div></footer>
+</main>
+
+<dialog id="full" aria-label="Full screen picture">
+  <div class="pic"><img alt=""></div>
+  <button type="button" id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" id="next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>
